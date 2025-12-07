@@ -273,6 +273,7 @@ void Server::disconnectClient(int fd) {
 	}
 	/* NOTE: */
 	std::cout << GREEN << "Client disconnected successfully." << CLEAR << std::endl;
+	/*std::cout << GREEN << "Client disconnected successfully." << CLEAR << std::endl; abausa*/
 }
 
 // Método de la clase void  Server que realiza la operación principal asociada.
