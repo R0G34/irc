@@ -250,7 +250,8 @@ void Server::disconnectClient(int fd) {
 		throw std::runtime_error("Trying to disconnect a client that does not exist");
 	
 	Client *client = _clients[fd];
-	for (std::map<std::string, Channel *>::iterator it = _channel.begin(); it != _channel.end(); ++it) {
+	for (std::map<std::string, Channel *>::iterator it = _channel.begin(); it != _channel.end(); ++it)
+	{
 		_channel[it->first]->disconnectUser(client);
 		if (_channel[it->first]->getUserCount() == 1 && _channel[it->first]->hasUser("Bot"))
 			_channel[it->first]->disconnectUser(_clients[_channel[it->first]->getUserFd("Bot")]);
